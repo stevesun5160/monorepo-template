@@ -1,0 +1,42 @@
+{
+  "name": "@superdsp/api-schemas",
+  "version": "0.0.1",
+  "private": true,
+  "exports": {
+    "./auth/*": {
+      "import": {
+        "types": "./dist/auth/*.d.mts",
+        "default": "./dist/auth/*.mjs"
+      },
+      "require": {
+        "types": "./dist/auth/*.d.cts",
+        "default": "./dist/auth/*.cjs"
+      }
+    },
+    "./base/*": {
+      "import": {
+        "types": "./dist/base/*.d.mts",
+        "default": "./dist/base/*.mjs"
+      },
+      "require": {
+        "types": "./dist/base/*.d.cts",
+        "default": "./dist/base/*.cjs"
+      }
+    }
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@superdsp/eslint-config": "workspace:*",
+    "@types/node": "catalog:",
+    "tsdown": "^0.21.10",
+    "typescript": "catalog:"
+  }
+}
